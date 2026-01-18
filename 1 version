@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>单价比较器</title>
+    <style>
+        /* CSS：美化界面 */
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .card { background: white; padding: 15px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #333; font-size: 1.2rem; }
+        input { width: calc(100% - 20px); padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; padding: 15px; background-color: #007bff; color: white; border: none; border-radius: 10px; font-size: 1rem; cursor: pointer; }
+        #result { margin-top: 20px; font-weight: bold; text-align: center; color: #28a745; }
+        .highlight { border: 2px solid #28a745; background-color: #eaffea; }
+    </style>
+</head>
+<body>
+
+    <h1>单价比较器</h1>
+
+    <div class="card" id="itemA">
+        <h2>商品 A</h2>
+        <input type="number" id="priceA" placeholder="价格 (元)">
+        <input type="number" id="weightA" placeholder="重量/数量 (克/个)">
+    </div>
+
+    <div class="card" id="itemB">
+        <h2>商品 B</h2>
+        <input type="number" id="priceB" placeholder="价格 (元)">
+        <input type="number" id="weightB" placeholder="重量/数量 (克/个)">
+    </div>
+
+    <button onclick="comparePrice()">开始比较</button>
+
+    <div id="result"></div>
+
+    <script>
+        // JS：核心逻辑
+        function comparePrice() {
+            // 1. 获取输入值
+            const pA = parseFloat(document.getElementById('priceA').value);
+            const wA = parseFloat(document.getElementById('weightA').value);
+            const pB = parseFloat(document.getElementById('priceB').value);
+            const wB = parseFloat(document.getElementById('weightB').value);
+
+            // 2. 检查输入是否有效
+            if (!pA || !wA || !pB || !wB) {
+                alert("请输入完整的价格和重量！");
+                return;
+            }
+
+            // 3. 计算单价 (单价 = 价格 / 重量)
+            const unitA = pA / wA;
+            const unitB = pB / wB;
+
+            // 4. 结果展示逻辑
+            let message = "";
+            document.getElementById('itemA').classList.remove('highlight');
+            document.getElementById('itemB').classList.remove('highlight');
+
+            if (unitA < unitB) {
+                message = "商品 A 更划算！";
+                document.getElementById('itemA').classList.add('highlight');
+            } else if (unitB < unitA) {
+                message = "商品 B 更划算！";
+                document.getElementById('itemB').classList.add('highlight');
+            } else {
+                message = "两者单价一样。";
+            }
+
+            document.getElementById('result').innerHTML = 
+                `${message} <br> (A单价: ${unitA.toFixed(4)} | B单价: ${unitB.toFixed(4)})`;
+        }
+    </script>
+</body>
+</html>
